@@ -217,7 +217,7 @@
             name: cordis:group
             group: true
             isolate:
-              workflowEngine: false
+              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'

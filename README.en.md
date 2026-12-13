@@ -12,7 +12,7 @@ The `standard` preset built into [dsh](https://github.com/deepseek-ai/deepseek-h
 
 - **Shorter persona**: a compact system-prompt prefix replaces the long standard one, keeping the safety boundaries, tool-usage discipline and parallelism rules.
 - **Spawn-only delegation**: the `subagent` tool mounts the spawn backend only; `tool-subagent-fork` is not mounted, so there is exactly one delegation shape.
-- **No background jobs**: `tool-bash` / `tool-pwsh` mount with `enableRunInBackground: false` and the `jobs` tool is not mounted — one foreground thing at a time.
+- **No background jobs**: `tool-bash` / `tool-pwsh` mount with `enableRunInBackground: false` and `promoteOnTimeout: false`, and the `jobs` tool is not mounted — one foreground thing at a time; a timeout kills instead of promoting to a background job.
 - **No str-replace-editor**: file changes go through the `write` / `edit` tools, with no third editing entry point.
 - **Compaction unchanged**: `compaction-basic`, the `/compact` command and `tool-result-pruner` (8192/4096/1024 thresholds) match standard.
 

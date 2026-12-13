@@ -12,7 +12,7 @@
 
 - **更短的 persona**：用精简的 system prompt 前缀替代 standard 的长 prompt，保留安全边界、工具使用纪律与并行原则。
 - **只留 spawn 委派**：`subagent` 工具只挂 spawn backend，`tool-subagent-fork` 不挂载，委派形态只有一种。
-- **不开后台任务**：`tool-bash` / `tool-pwsh` 都以 `enableRunInBackground: false` 挂载，`jobs` 工具不挂——一次只做一件跑在前台的事。
+- **不开后台任务**：`tool-bash` / `tool-pwsh` 都以 `enableRunInBackground: false`、`promoteOnTimeout: false` 挂载，`jobs` 工具不挂——一次只做一件跑在前台的事，超时即杀，不转后台 job。
 - **不做 str-replace-editor**：文件改动走 `write` / `edit` 两个工具，不额外挂第三套编辑入口。
 - **压缩与工具结果裁剪照旧**：`compaction-basic`、`/compact` 命令、`tool-result-pruner`（8192/4096/1024 阈值）与 standard 一致。
 

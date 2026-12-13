@@ -91,12 +91,14 @@
             name: '@deepseek-ai/dsh-tool-bash'
             config:
               enableRunInBackground: false  # without `jobs` tool
+              promoteOnTimeout: false  # timeout kills, never promotes to a job
             disabled: !!js process.platform === 'win32'
 
           - id: tool-pwsh
             name: '@deepseek-ai/dsh-tool-pwsh'
             config:
               enableRunInBackground: false
+              promoteOnTimeout: false
             disabled: !!js process.platform !== 'win32'
 
           # ── filesystem ──────────────────────────────────────────────────────────────
@@ -225,7 +227,6 @@
                 config:
                   provider: spawn
                   toolName: subagent
-                  backgroundMode: continuable
 
           #    - id: tool-subagent-fork
           #      name: '@deepseek-ai/dsh-tool-subagent'

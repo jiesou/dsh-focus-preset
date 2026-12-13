@@ -58,7 +58,7 @@ dsh plugin --profile web add /path/to/dsh-focus-preset
 
 ## 兼容性
 
-声明在 `package.json` 的 `engines.dsh` 与 `dsh.compatibility`：DSH `>=0.2.0-rc.2 <0.3`，Node.js `^22.19.0 || >=24.0.0`，Profile `web` / `headless`。
+声明在 `package.json` 的 `engines.dsh` 与 `dsh.compatibility`：DSH `^0.3.0-rc.1`，Node.js `^22.19.0 || >=24.0.0`，Profile `web` / `headless`。
 
 下界不是偏好：`0.2.0-rc.2` 起 agent preset 走「预设行 + entry-local realm」这套组合契约，service 行必须落在带 `isolate` 的 group 里，否则发布到 root realm 与其他预设冲突。更早的 dsh 不认这份组合。
 

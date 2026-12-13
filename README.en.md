@@ -58,7 +58,7 @@ Restart dsh after editing.
 
 ## Compatibility
 
-Declared in `package.json` under `engines.dsh` and `dsh.compatibility`: DSH `>=0.2.0-rc.2 <0.3`, Node.js `^22.19.0 || >=24.0.0`, Profile `web` / `headless`.
+Declared in `package.json` under `engines.dsh` and `dsh.compatibility`: DSH `^0.3.0-rc.1`, Node.js `^22.19.0 || >=24.0.0`, Profile `web` / `headless`.
 
 The lower bound is not a preference: from `0.2.0-rc.2` on, agent presets follow the "preset row + entry-local realm" composition contract, where a service row must sit inside a group carrying an `isolate` realm — otherwise it publishes into the root realm and collides with other presets. Earlier dsh releases do not understand this composition.
 
